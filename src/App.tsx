@@ -1,7 +1,12 @@
+import { Hub } from "./components/Hub";
+
 export default function App() {
   return (
-    <main className="grid min-h-svh place-items-center bg-sky-600 text-white">
-      <h1 className="text-2xl font-bold tracking-[0.5em]">AERIS</h1>
-    </main>
+    <div className="phone-mock">
+      <div className="app-shell">
+        {/* La landing de servicios y el visor de testimonios se conectan en los siguientes PRs. */}
+        <Hub onService={() => undefined} onTestimonials={() => undefined} />
+      </div>
+    </div>
   );
 }
