@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Hub } from "./components/Hub";
 import { ServicePage } from "./components/ServicePage";
+import { TestimonialViewer } from "./components/TestimonialViewer";
 import { isServiceId, type ServiceId } from "./types";
 
 /**
@@ -29,10 +30,12 @@ function scrollToTop() {
 
 export default function App() {
   const [service, setService] = useState<ServiceId | null>(serviceFromUrl);
+  const [viewer, setViewer] = useState<{ service: ServiceId | null } | null>(null);
 
   useEffect(() => {
     const onPop = () => {
       setService(serviceFromUrl());
+      setViewer(null);
       scrollToTop();
     };
     window.addEventListener("popstate", onPop);
@@ -62,19 +65,23 @@ export default function App() {
     scrollToTop();
   };
 
+  const closeViewer = useCallback(() => setViewer(null), []);
+
   return (
     <div className="phone-mock">
       <div className="app-shell">
         {service ? (
           <ServicePage
+            key="service"
             service={service}
             onServiceChange={changeService}
             onBack={goHome}
-            onTestimonials={() => undefined}
+            onTestimonials={(id) => setViewer({ service: id })}
           />
         ) : (
-          <Hub onService={openService} onTestimonials={() => undefined} />
+          <Hub onService={openService} onTestimonials={() => setViewer({ service: null })} />
         )}
+        {viewer && <TestimonialViewer service={viewer.service} onClose={closeViewer} />}
       </div>
     </div>
   );
