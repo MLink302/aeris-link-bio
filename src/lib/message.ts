@@ -43,7 +43,7 @@ export function buildMessage(service: ServiceId, data: QuoteForm): string {
   const ideaText = data.idea.trim().replace(/[.\s]+$/, "");
   const idea = ideaText ? ` ${service === "visas" ? "Mi caso" : "Mi idea"}: ${ideaText}.` : "";
   const phone = ` Mi celular: ${data.countryCode} ${data.phone}.`;
-  const hello = `¡Hola ${service === "visas" ? "Ameri.Pass" : "Aeris"}! 👋 Soy ${name}.`;
+  const hello = `¡Hola ${service === "visas" ? "Ameri.Pass" : "Aeris"}! Soy ${name}.`;
 
   switch (service) {
     case "visas":
@@ -56,7 +56,7 @@ export function buildMessage(service: ServiceId, data: QuoteForm): string {
       return `${hello} Me interesa un crucero${destination} con ${data.cruiseLine}${departure}${dates}, en cabina ${data.cabin} para ${party}.${budget}${idea}${phone}`;
     }
     case "parques":
-      return `${hello} Me interesa un plan a parques temáticos 🎢. Quiero ir a ${data.parks.join(", ") || "parques por definir"}. Viajamos ${party}${dates}${rooms}.${budget}${idea}${phone}`;
+      return `${hello} Me interesa un plan a parques temáticos. Quiero ir a ${data.parks.join(", ") || "parques por definir"}. Viajamos ${party}${dates}${rooms}.${budget}${idea}${phone}`;
     case "hoteles":
       return `${hello} Busco hotel${data.destination.trim() ? ` en ${data.destination.trim()}` : ""} para ${party}${dates}${rooms}.${budget}${idea}${phone}`;
     case "viajes":
